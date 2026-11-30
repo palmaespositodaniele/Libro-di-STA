@@ -77,6 +77,7 @@
             ['Bitter', 'OFL 1.1, © 2011 The Bitter Project Authors'],
             ['Atkinson Hyperlegible', 'OFL 1.1, © 2020 Braille Institute of America, Inc.'],
             ['Architects Daughter', 'OFL 1.1, © 2010 Kimberly Geswein'],
+            ['Sestante 3D (lezione 17)', 'modello del prof. Daniele Palma Esposito'],
           ] },
           { t: 'nota', testo: 'Testi completi nel file assets/LICENZE.txt' },
         ],

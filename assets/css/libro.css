@@ -62,10 +62,21 @@ body.stretto .solo-stretto { display: inline-block; background: var(--carta); co
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(calc(100vw - 32px), 520px); max-height: calc(100vh - 32px); overflow: auto;
   background: var(--carta); border: 3px solid var(--inchiostro); padding: 18px 20px; font-size: 17px; line-height: 1.35;
 }
-.ar-guida h2 { font: 700 24px "Bitter", Georgia, serif; margin: 0 0 8px; }
-.ar-guida dl { margin: 0 0 14px; }
-.ar-guida dt { font-weight: 700; margin-top: 10px; }
-.ar-guida dd { margin: 0; color: var(--inchiostro-2); }
+/* Finestra «Comandi» a schede (comandi.js) */
+.cm-testa { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.cm-testa h2 { font: 700 24px "Bitter", Georgia, serif; margin: 0; }
+.cm-tipo { display: inline-flex; }
+#comandi-ar .cm-tipo button, #comandi-ar .cm-schede button { min-height: 44px; padding: 0 10px; font-size: 15px; }
+#comandi-ar .cm-tipo button + button { margin-left: -2px; }
+#comandi-ar .cm-tipo button[aria-pressed="false"], #comandi-ar .cm-schede button[aria-selected="false"] { background: var(--carta); color: var(--inchiostro); border-color: var(--inchiostro); }
+.cm-schede { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+.cm-schede button { flex: none; }
+.cm-figura { display: block; width: 100%; height: auto; max-height: 36vh; object-fit: contain; margin: 6px 0; border: 2px solid #D8E0EC; background: #F1F3F6; }
+.cm-titolo { font: 700 19px "Atkinson", sans-serif; margin: 6px 0 4px; }
+.cm-testo p { margin: 0 0 6px; }
+.cm-piede { display: flex; gap: 8px; align-items: center; margin-top: 10px; }
+.cm-piede .cm-n { flex: 1; text-align: center; color: var(--inchiostro-2); }
+#comandi-ar .cm-piede button:disabled { opacity: 0.35; }
 
 /* Il testo delle pagine resta leggibile dai lettori di schermo */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
