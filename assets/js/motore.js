@@ -1117,7 +1117,7 @@ window.Motore = (function () {
   const pad = { s: { ax: [0, 0] }, d: { ax: [0, 0] }, bersaglio: 'modellino', libroMosso: false };
   const guidaSchermo = ar.querySelector('.ar-guida');
   // Sul telefono si possono vedere anche le schede del controller, con «Controller del visore»
-  const finestraComandi = Comandi.finestraDOM(guidaSchermo, { schede: SCHEDE, tipo: 'telefono', chiudi: () => chiudiGuida() });
+  const finestraComandi = Comandi.finestraDOM(guidaSchermo, { schede: { telefono: SCHEDE.telefono, controller: SCHEDE.controller }, tipo: 'telefono', chiudi: () => chiudiGuida() });
   // I tocchi sui tasti e sulle levette non diventano anche un «grilletto» nella scena
   ar.addEventListener('beforexrselect', (e) => { if (e.target !== ar) e.preventDefault(); });
   ar.addEventListener('click', (e) => {
