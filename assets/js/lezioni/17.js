@@ -337,7 +337,7 @@
      Disegno schematico: altezza del Sole, mirino, aletta di plancia; il sestante della prova non ha errore d'indice.
      Comandi uguali nelle tre opere: su schermo alidada a scatti di 1°, tamburo a decimi di primo e cursore;
      nel visore il sestante sta su un leggio, si prende, si porta all'occhio (compare il mirino) e la levetta della mano
-     che lo tiene lo regola: avanti e indietro l'alidada, un grado a scatto; di lato il tamburo, più veloce quanto più si spinge */
+     che lo tiene lo regola: avanti e indietro l'alidada, che scorre finché la levetta resta spinta; di lato il tamburo, più veloce quanto più si spinge */
   const SOLE_H = 32 + 17.5 / 60; // gradi: altezza del centro del Sole nel disegno (schematica, non è un dato)
   const SOLE_R = 16 / 60; // raggio del disco disegnato, in gradi (schematico)
   const DEC_MAX = 72000; // decimi di primo: fino a 120°
@@ -494,7 +494,16 @@
         maniS.set(c, f);
         if (se.tiene !== c) return false; // l'altra mano cammina e gira come sempre
         if (Math.abs(ax[0]) > 0.15) { se.acc += Math.sign(ax[0]) * Math.abs(ax[0]) ** 3 * 300 * dt; const n = Math.trunc(se.acc); if (n) { se.acc -= n; muoviS(n); } }
-        if (Math.abs(ax[1]) > 0.6 && !se.scatto) { se.scatto = true; muoviS(-Math.sign(ax[1]) * 600); vibraS(f, 0.35, 25); } else if (Math.abs(ax[1]) < 0.3) se.scatto = false;
+        // alidada continua finché la levetta resta spinta: da 2°/s a 15°/s in 1,5 s, un tocco di vibrazione a ogni grado
+        // (prima a scatti di 1°: bisognava spingere molte volte; segnalazione del docente, 1/12/2026)
+        if (Math.abs(ax[1]) < 0.2) se.tAli = 0;
+        else {
+          se.tAli = (se.tAli || 0) + dt;
+          const v = -Math.sign(ax[1]) * Math.abs(ax[1]) ** 2 * (2 + 13 * Math.min(1, se.tAli / 1.5)); // gradi al secondo
+          se.accA = (se.accA || 0) + v * 600 * dt; // decimi di primo
+          const n = Math.trunc(se.accA);
+          if (n) { se.accA -= n; const g0 = Math.floor(se.dec / 600); muoviS(n); if (Math.floor(se.dec / 600) !== g0) vibraS(f, 0.2, 12); }
+        }
         return true;
       },
       frame(dt) {
@@ -721,7 +730,7 @@
         sx: [
           { t: 'titolo', testo: 'Prova: il sestante' },
           { t: 'p', size: 32, testo: 'Si guarda l\'orizzonte nella parte trasparente e, muovendo l\'alidada, si porta sull\'orizzonte l\'immagine riflessa dell\'astro. Si legge sul lembo e sul tamburo. {{slide 46}}' },
-          { t: 'passo', id: 'ali', nome: 'Alidada (lembo, 1° a scatto)', valore: `${Math.floor(se.dec / 600)}°` },
+          { t: 'passo', id: 'ali', nome: 'Alidada (lembo, 1° a clic)', valore: `${Math.floor(se.dec / 600)}°` },
           { t: 'passo', id: 'tam', nome: 'Tamburo (0,1′)', valore: `${((se.dec % 600) / 10).toFixed(1).replace('.', ',')}′` },
           Lezione.cursore('drum', 'Tamburo', gradiPrimi(se.dec), se.dec % 600, 0, 599, '0′', '59,9′'),
           { t: 'bottoni', h: 76, size: 30, lista: [{ id: 's:indice', testo: 'Controlla errore d\'indice', on: se.fatti.has('indice') }, { id: 's:filtri', testo: se.filtri ? 'Alza i filtri' : 'Abbassa i filtri', on: se.filtri }, { id: 's:leggi', testo: 'Leggi', on: se.fatti.has('sole') }] },
