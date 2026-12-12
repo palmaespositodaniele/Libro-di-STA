@@ -48,10 +48,13 @@
       ],
       dx: [
         ...CAPITOLI.slice(3).flatMap(capitolo),
+        { t: 'bottoni', h: 100, size: 40, lista: [{ id: 'lab:indice', testo: 'Laboratorio digitale', on: true }] },
         { t: 'bottoni', h: 96, lista: [{ id: 'sez:bandiere:0', testo: 'Le tue bandiere' }, { id: 'sez:glossario:0', testo: 'Glossario' }] },
         { t: 'bottoni', h: 96, lista: [{ id: 'sez:quiz:0', testo: 'Quiz di capitolo' }, { id: 'sez:docente:0', testo: 'Note docente' }] },
         { t: 'disegno', h: 0, fn: firma },
       ],
+      // il laboratorio: dal suo menu «Libro» torna qui
+      azione(id) { if (id === 'lab:indice') location.href = 'laboratorio.html?m=immersioni&da=indice'; },
     }],
   });
 
